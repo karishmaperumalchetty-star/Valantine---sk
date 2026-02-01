@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+
+  <!-- Modern Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      animation: floatUp linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    .burst {
+      position: absolute;
+      animation: burst 1s ease-out forwards;
+      font-size: 24px;
+    }
+
+    @keyframes burst {
+      0% { transform: scale(0); opacity: 1; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      width: 360px;
+      z-index: 10;
+    }
+
+    h1 { color: #ff4d6d; font-weight: 600; }
+    p { min-height: 40px; color: #666; }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 10px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    #yes { background: #ff4d6d; color: white; }
+    #no { background: #ffe1e7; color: #ff4d6d; }
+
+    .cursor {
+      border-right: 3px solid black;
+      animation: blink 0.7s infinite;
+      padding-right: 6px;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { border-color: transparent; }
+      25%, 75% { border-color: black; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/02/23/audio_8cbb98bb4c.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Typing sound -->
+  <audio id="typeSound">
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_4a0e6b0c36.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" id="card">
+    <h1>Will you be my Valentine? 💌</h1>
+    <p id="message"></p>
+
+    <button onclick="yesClicked()">YES 💕</button>
+    <button onclick="noClicked()">NO 🙈</button>
+  </div>
+
+  <script>
+    function yesClicked() {
+      document.getElementById("bgMusic").play();
+
+      const card = document.getElementById("card");
+      card.innerHTML = `<h1 id="typing" style="color:black; font-size:32px; line-height:1.4;"></h1>`;
+
+      const text = "Happy Valentine's Day Sanjay 🩷🧡  (Mere Munchkinnn 💋😘)";
+      let i = 0;
+      const speed = 90;
+      const typeSound = document.getElementById("typeSound");
+
+      function typeText() {
+        if (i < text.length) {
+          typeSound.currentTime = 0;
+          typeSound.play();
+          document.getElementById("typing").innerHTML =
+            text.substring(0, i + 1) + "<span class='cursor'></span>";
+          i++;
+          setTimeout(typeText, speed);
+        } else {
+          document.getElementById("typing").innerHTML = text;
+          heartBurst();
+        }
+      }
+      typeText();
+    }
+
+    function noClicked() {
+      const replies = [
+        "Aww… my heart felt that 🥺💔",
+        "Still sending you love 💖",
+        "Okay… but you’re missing magic 😌✨",
+        "I’ll wait right here 💞"
+      ];
+      document.getElementById("message").innerText =
+        replies[Math.floor(Math.random() * replies.length)];
+    }
+
+    function heartBurst() {
+      for (let i = 0; i < 15; i++) {
+        const burst = document.createElement("div");
+        burst.className = "burst";
+        burst.innerHTML = "❤️";
+        burst.style.left = Math.random() * window.innerWidth + "px";
+        burst.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 1000);
+      }
+    }
+
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 15 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 300);
+  </script>
+
+</body>
+</html>
